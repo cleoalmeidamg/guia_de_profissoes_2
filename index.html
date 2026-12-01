@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para HITAR, tem que estudar!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #F4F6FB;
+    --bg-hero: #11162B;
+    --text-main: #181E36;
+    --text-soft: #5A6482;
+    --card-bg: #FFFFFF;
+
+    --accent-yellow: #FFD23F;
+    --accent-purple: #8B5CF6;
+    --accent-cyan: #06B6D4;
+    --accent-pink: #EC4899;
+    --accent-emerald: #10B981;
+    --accent-orange: #F97316;
+
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    line-height: 1.5;
+  }
+
+  /* HERO HEADER MODERNO */
+  .hero {
+    background: linear-gradient(135deg, #11162B 0%, #1E2749 100%);
+    color: #FFFFFF;
+    padding: 3.5rem 1.5rem 4.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, transparent 70%);
+    top: -120px;
+    left: -80px;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.25) 0%, transparent 70%);
+    bottom: -120px;
+    right: -60px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 780px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-yellow);
+    margin-bottom: 1.1rem;
+  }
+
+  h1 {
+    font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  h1 span {
+    background: linear-gradient(90deg, #FFD23F 0%, #FF8A3D 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+    padding-right: 0.15em;
+  }
+
+  .hero p {
+    font-size: 1.02rem;
+    color: #CBD5E1;
+    max-width: 62ch;
+    margin: 0 auto;
+  }
+
+  /* BARRA DE CONTROLES FLUTUANTE */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 1.5rem 4rem;
+  }
+
+  .toolbar {
+    background: #FFFFFF;
+    border-radius: 20px;
+    padding: 0.85rem 1.2rem;
+    margin-top: -2.2rem;
+    margin-bottom: 2.2rem;
+    box-shadow: 0 12px 35px rgba(17, 22, 43, 0.08);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+  }
+
+  .segmented-tabs {
+    display: flex;
+    background: #F1F5F9;
+    padding: 0.35rem;
+    border-radius: 14px;
+    gap: 0.35rem;
+  }
+
+  .tab-pill {
+    border: none;
+    background: transparent;
+    padding: 0.6rem 1.25rem;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-soft);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .tab-pill:hover {
+    color: var(--text-main);
+  }
+
+  .tab-pill.active {
+    background: #FFFFFF;
+    color: var(--text-main);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  }
+
+  .tab-count {
+    background: #E2E8F0;
+    color: #334155;
+    font-size: 0.72rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+  }
+
+  .tab-pill.active .tab-count {
+    background: var(--bg-hero);
+    color: #FFFFFF;
+  }
+
+  .search-wrapper {
+    position: relative;
+    flex: 1;
+    min-width: 240px;
+    max-width: 340px;
+  }
+
+  .search-wrapper svg {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    width: 18px;
+    height: 18px;
+  }
+
+  .search-field {
+    width: 100%;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 0.65rem 1rem 0.65rem 2.7rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    outline: none;
+    transition: all 0.2s ease;
+  }
+
+  .search-field:focus {
+    background: #FFFFFF;
+    border-color: var(--accent-purple);
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+  }
+
+  /* TÍTULO DA SEÇÃO */
+  .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    padding: 0 0.25rem;
+  }
+
+  .section-heading h2 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .level-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-tec {
+    background: #FEF3C7;
+    color: #B45309;
+  }
+
+  .badge-grad {
+    background: #EDE9FE;
+    color: #6D28D9;
+  }
+
+  /* GRID DE CARDS MODERNOS */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 1.35rem;
+    margin-bottom: 3rem;
+  }
+
+  .course-card {
+    background: var(--card-bg);
+    border-radius: 22px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 24px rgba(17, 22, 43, 0.04);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 38px rgba(17, 22, 43, 0.1);
+  }
+
+  .card-top-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--card-accent);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .icon-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: var(--card-tint);
+    color: var(--card-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.75rem;
+    flex-shrink: 0;
+  }
+
+  .card-title-group h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.25;
+  }
+
+  .card-level-sub {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--card-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-top: 0.15rem;
+    display: block;
+  }
+
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  .info-block {
+    background: #F8FAFC;
+    border-radius: 14px;
+    padding: 0.85rem 1rem;
+  }
+
+  .info-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .info-text {
+    font-size: 0.88rem;
+    color: #334155;
+    line-height: 1.48;
+  }
+
+  .work-block {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    padding-top: 0.35rem;
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .work-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--card-accent);
+    margin-top: 0.42rem;
+    flex-shrink: 0;
+  }
+
+  /* ESTADO VAZIO */
+  .empty-state {
+    text-align: center;
+    padding: 3rem 1rem;
+    color: var(--text-soft);
+    display: none;
+  }
+
+  /* RODAPÉ */
+  .source-footer {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 1.25rem 1.75rem;
+    font-size: 0.82rem;
+    color: var(--text-soft);
+    text-align: center;
+    border: 1px solid #E2E8F0;
+    line-height: 1.55;
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Guia de Formação e Carreira</div>
+    <h1>Para <span>HITAR</span>, tem que estudar!</h1>
+    <p>Descubra o que se aprende e onde atuar nos principais cursos técnicos e de graduação ligados à criação, mídia, design e produção cultural.</p>
+  </div>
+</section>
+
+<main class="container">
+  <div class="toolbar">
+    <div class="segmented-tabs">
+      <button class="tab-pill active" id="tab-all" onclick="setFilter('all')">
+        Todos <span class="tab-count">19</span>
+      </button>
+      <button class="tab-pill" id="tab-tec" onclick="setFilter('tecnicos')">
+        Cursos Técnicos <span class="tab-count">9</span>
+      </button>
+      <button class="tab-pill" id="tab-grad" onclick="setFilter('graduacao')">
+        Graduação <span class="tab-count">10</span>
+      </button>
+    </div>
+
+    <div class="search-wrapper">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-field" id="searchInput" placeholder="Buscar curso ou área de atuação..." oninput="applyFilters()">
+    </div>
+  </div>
+
+  <!-- BLOCO TÉCNICOS -->
+  <div id="wrapper-tec">
+    <div class="section-heading">
+      <h2>Cursos Técnicos</h2>
+      <span class="level-badge badge-tec">Formação Técnica</span>
+    </div>
+    <div class="cards-grid" id="grid-tec"></div>
+  </div>
+
+  <!-- BLOCO GRADUAÇÃO -->
+  <div id="wrapper-grad">
+    <div class="section-heading">
+      <h2>Graduação</h2>
+      <span class="level-badge badge-grad">Ensino Superior</span>
+    </div>
+    <div class="cards-grid" id="grid-grad"></div>
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    Nenhum curso encontrado para essa busca. Tente pesquisar por outro termo ou área.
+  </div>
+
+  <footer class="source-footer">
+    Tabela produzida a partir da pesquisa de várias matrizes curriculares, do Catálogo Nacional de Cursos Técnicos e do Manual para Classificação dos Cursos de Graduação e Sequenciais. Consulte a ficha técnica para acessar a lista completa de referências.
+  </footer>
+</main>
+
+<script>
+  const THEMES = [
+    { accent: "#F59E0B", tint: "#FEF3C7" }, // Âmbar Solar
+    { accent: "#8B5CF6", tint: "#EDE9FE" }, // Roxo Vibrante
+    { accent: "#06B6D4", tint: "#CFFAFE" }, // Ciano Turquesa
+    { accent: "#EC4899", tint: "#FCE7F3" }, // Rosa Choque
+    { accent: "#10B981", tint: "#D1FAE5" }, // Verde Esmeralda
+    { accent: "#F97316", tint: "#FFEDD5" }  // Laranja Coral
+  ];
+
+  const tecnicos = [
+    { name: "Design Gráfico", desc: "Composição, tipografia, identidade visual, diagramação e arte-final.", work: "Agências, gráficas e editoras.", icon: "🎨" },
+    { name: "Multimídia", desc: "Roteiro, fotografia, áudio, edição de vídeo e animação.", work: "Produtoras e agências digitais.", icon: "🎬" },
+    { name: "Processos Fotográficos", desc: "História da fotografia, composição, iluminação, captura e tratamento de imagem.", work: "Estúdios, eventos e empresas.", icon: "📸" },
+    { name: "Publicidade", desc: "Pesquisa, redação, criação visual, mídia e campanhas.", work: "Agências e equipes de comunicação.", icon: "📢" },
+    { name: "Rádio e Televisão", desc: "Pauta, roteiro, locução, operação de estúdio e produção de programas.", work: "Emissoras e produtoras.", icon: "📻" },
+    { name: "Marketing", desc: "Pesquisa de mercado, consumo, marcas, promoção e marketing digital.", work: "Empresas, agências e no comércio.", icon: "📈" },
+    { name: "Produção de Áudio e Vídeo", desc: "Roteiro, pré-produção, captação de som, captação de imagem e edição.", work: "Estúdios e produtoras.", icon: "🎥" },
+    { name: "Computação Gráfica", desc: "Ilustração digital, modelagem 3D, texturas, animação e edição de vídeo.", work: "Estúdios de animação, jogos e vídeo.", icon: "💻" },
+    { name: "Multimeios Didáticos", desc: "Fundamentos da educação, práticas de linguagem, educação a distância, tecnologias educacionais e recursos didáticos.", work: "Escolas e centros de formação.", icon: "📚" }
+  ];
+
+  const graduacao = [
+    { name: "Jornalismo", desc: "Apuração, reportagem, redação, edição e ética.", work: "Redações, portais e emissoras.", icon: "📰" },
+    { name: "Produção Editorial", desc: "Preparação de originais, revisão, projeto gráfico, edição digital e mercado editorial.", work: "Editoras e empresas de conteúdo.", icon: "📖" },
+    { name: "Rádio, TV e Internet", desc: "Linguagem audiovisual, roteiro, captação, edição e produção para plataformas.", work: "Emissoras, produtoras e plataformas.", icon: "📺" },
+    { name: "Marketing", desc: "Comportamento do consumidor, pesquisa, marcas, estratégias e análise de dados.", work: "Empresas, agências e consultorias.", icon: "🎯" },
+    { name: "Publicidade e Propaganda", desc: "Pesquisa, planejamento, redação, direção de arte e mídia.", work: "Agências e equipes de marketing.", icon: "📣" },
+    { name: "Relações Públicas", desc: "Comunicação organizacional, pesquisa de públicos, planejamento, eventos e gestão de crises.", work: "Empresas, órgãos públicos e assessorias.", icon: "🤝" },
+    { name: "Design Gráfico", desc: "Tipografia, composição, identidade visual, design editorial e interfaces.", work: "Estúdios, agências e editoras.", icon: "✏️" },
+    { name: "Produção Multimídia", desc: "Design visual, fotografia, áudio, vídeo e interatividade.", work: "Produtoras e agências digitais.", icon: "🎛️" },
+    { name: "Animação", desc: "Desenho, storyboard, criação de personagens, animação 2D e animação 3D.", work: "Estúdios de animação, jogos e publicidade.", icon: "👾" },
+    { name: "Cinema e Audiovisual", desc: "Roteiro, direção, fotografia, montagem e som.", work: "Produtoras, emissoras e festivais.", icon: "🎞️" }
+  ];
+
+  let currentCategory = 'all';
+
+  function buildCards(list, containerId, levelLabel, offsetIndex) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = list.map((item, idx) => {
+      const theme = THEMES[(idx + offsetIndex) % THEMES.length];
+      return `
+        <article class="course-card" style="--card-accent: ${theme.accent}; --card-tint: ${theme.tint};">
+          <div class="card-top-bar"></div>
+          <div>
+            <div class="card-header">
+              <div class="icon-box">${item.icon}</div>
+              <div class="card-title-group">
+                <h3>${item.name}</h3>
+                <span class="card-level-sub">${levelLabel}</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="info-block">
+                <div class="info-label">O que se aprende</div>
+                <p class="info-text">${item.desc}</p>
+              </div>
+            </div>
+          </div>
+          <div class="work-block">
+            <span class="work-dot"></span>
+            <span>Onde se trabalha: ${item.work}</span>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  function setFilter(cat) {
+    currentCategory = cat;
+    document.querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+    document.getElementById(`tab-${cat === 'tecnicos' ? 'tec' : cat === 'graduacao' ? 'grad' : 'all'}`).classList.add('active');
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+
+    const filteredTec = tecnicos.filter(i =>
+      i.name.toLowerCase().includes(query) ||
+      i.desc.toLowerCase().includes(query) ||
+      i.work.toLowerCase().includes(query)
+    );
+
+    const filteredGrad = graduacao.filter(i =>
+      i.name.toLowerCase().includes(query) ||
+      i.desc.toLowerCase().includes(query) ||
+      i.work.toLowerCase().includes(query)
+    );
+
+    buildCards(filteredTec, 'grid-tec', 'Curso Técnico', 0);
+    buildCards(filteredGrad, 'grid-grad', 'Graduação', 2);
+
+    const showTec = (currentCategory === 'all' || currentCategory === 'tecnicos') && filteredTec.length > 0;
+    const showGrad = (currentCategory === 'all' || currentCategory === 'graduacao') && filteredGrad.length > 0;
+
+    document.getElementById('wrapper-tec').style.display = showTec ? 'block' : 'none';
+    document.getElementById('wrapper-grad').style.display = showGrad ? 'block' : 'none';
+    document.getElementById('emptyState').style.display = (!showTec && !showGrad) ? 'block' : 'none';
+  }
+
+  applyFilters();
+</script>
+</body>
+</html>
